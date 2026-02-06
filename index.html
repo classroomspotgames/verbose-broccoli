@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diddy Games</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated background particles */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float 15s infinite;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main container */
+        .container {
+            z-index: 10;
+            text-align: center;
+            padding: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Logo styling */
+        .logo-container {
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .logo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid transparent;
+            background: linear-gradient(45deg, #ff006e, #8338ec, #3a86ff) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            box-shadow: 
+                0 0 60px rgba(255, 0, 110, 0.5),
+                0 0 100px rgba(131, 56, 236, 0.3),
+                inset 0 0 60px rgba(0, 0, 0, 0.5);
+            animation: pulse 2s ease-in-out infinite;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 
+                    0 0 60px rgba(255, 0, 110, 0.5),
+                    0 0 100px rgba(131, 56, 236, 0.3),
+                    inset 0 0 60px rgba(0, 0, 0, 0.5);
+            }
+            50% {
+                box-shadow: 
+                    0 0 80px rgba(255, 0, 110, 0.8),
+                    0 0 120px rgba(131, 56, 236, 0.5),
+                    inset 0 0 60px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        /* Title styling */
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, #ff006e, #8338ec, #3a86ff, #ff006e);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 3s ease infinite;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(255, 0, 110, 0.3);
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            color: #a0a0a0;
+            margin-bottom: 3rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        /* Play button */
+        .play-button {
+            display: inline-block;
+            padding: 1.5rem 4rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: #fff;
+            background: linear-gradient(135deg, #ff006e 0%, #8338ec 100%);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 
+                0 10px 40px rgba(255, 0, 110, 0.4),
+                0 0 0 0 rgba(255, 0, 110, 0.7);
+            animation: ripple 2s infinite;
+            text-decoration: none;
+        }
+
+        @keyframes ripple {
+            0% {
+                box-shadow: 
+                    0 10px 40px rgba(255, 0, 110, 0.4),
+                    0 0 0 0 rgba(255, 0, 110, 0.7);
+            }
+            70% {
+                box-shadow: 
+                    0 10px 40px rgba(255, 0, 110, 0.4),
+                    0 0 0 20px rgba(255, 0, 110, 0);
+            }
+            100% {
+                box-shadow: 
+                    0 10px 40px rgba(255, 0, 110, 0.4),
+                    0 0 0 0 rgba(255, 0, 110, 0);
+            }
+        }
+
+        .play-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .play-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 
+                0 15px 50px rgba(255, 0, 110, 0.6),
+                0 0 0 10px rgba(255, 0, 110, 0.1);
+        }
+
+        .play-button:hover::before {
+            left: 100%;
+        }
+
+        .play-button:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        /* Floating icons decoration */
+        .floating-icons {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .icon {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.1;
+            animation: floatIcon 20s infinite ease-in-out;
+        }
+
+        @keyframes floatIcon {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(50px, -50px) rotate(90deg);
+            }
+            50% {
+                transform: translate(0, -100px) rotate(180deg);
+            }
+            75% {
+                transform: translate(-50px, -50px) rotate(270deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            .logo {
+                width: 150px;
+                height: 150px;
+            }
+            .play-button {
+                padding: 1.2rem 3rem;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated particles background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Floating game icons -->
+    <div class="floating-icons">
+        <div class="icon" style="top: 10%; left: 10%; animation-delay: 0s;">🎮</div>
+        <div class="icon" style="top: 20%; right: 15%; animation-delay: 5s;">⭐</div>
+        <div class="icon" style="bottom: 30%; left: 20%; animation-delay: 10s;">🎯</div>
+        <div class="icon" style="bottom: 20%; right: 10%; animation-delay: 15s;">🏆</div>
+    </div>
+
+    <div class="container">
+        <div class="logo-container">
+            <img src="https://tse1.mm.bing.net/th/id/OIP.jv6iR5gwlta2uwmJ-zoJmgHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Diddy Games Logo" class="logo">
+        </div>
+
+        <h1>Diddy Games</h1>
+        <p class="tagline">Play • Compete • Conquer</p>
+
+        <a href="games.html" class="play-button">
+            Play Now →
+        </a>
+    </div>
+
+    <script>
+        // Generate random particles
+        const particlesContainer = document.getElementById('particles');
+        const particleCount = 50;
+
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.opacity = Math.random() * 0.5 + 0.1;
+            particlesContainer.appendChild(particle);
+        }
+
+        // Add hover sound effect simulation (visual feedback)
+        const button = document.querySelector('.play-button');
+        button.addEventListener('mouseenter', function() {
+            this.style.filter = 'brightness(1.2)';
+        });
+        button.addEventListener('mouseleave', function() {
+            this.style.filter = 'brightness(1)';
+        });
+    </script>
+</body>
+</html>
